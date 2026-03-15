@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belarus Innovations — Poster 2022–2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --red:   #bf1b2c;
+  --green: #0f5c2e;
+  --gold:  #d4a427;
+  --ivory: #f2ead8;
+  --dark:  #0c0e0a;
+  --ink:   #1a1a16;
+  --muted: #4a4a40;
+}
+
+body {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.poster {
+  width: 900px;
+  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 50px 140px rgba(0,0,0,.95), 0 0 0 1px rgba(212,164,39,.25);
+  animation: reveal .9s ease both;
+}
+
+@keyframes reveal {
+  from { opacity:0; transform:translateY(24px) scale(.98); }
+  to   { opacity:1; transform:none; }
+}
+
+.poster::after {
+  content:'';
+  position:absolute; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:99; mix-blend-mode:multiply;
+}
+
+.flag-bar { display:flex; height:11px; }
+.flag-bar span:nth-child(1){ background:var(--red);   flex:2; }
+.flag-bar span:nth-child(2){ background:var(--green); flex:3; }
+.flag-bar span:nth-child(3){ background:var(--red);   flex:2; }
+
+.hero-band {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+  padding: 44px 56px 38px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+}
+
+.hero-band::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 44px,rgba(212,164,39,.045) 44px,rgba(212,164,39,.045) 45px),
+    repeating-linear-gradient(90deg,transparent,transparent 44px,rgba(212,164,39,.045) 44px,rgba(212,164,39,.045) 45px);
+  pointer-events:none;
+}
+
+.hero-band::after {
+  content:'';
+  position:absolute;
+  bottom:-13px; left:0; right:0;
+  height:13px;
+  background:repeating-linear-gradient(135deg, var(--gold) 0, var(--gold) 6px, transparent 6px, transparent 13px);
+  opacity:.5;
+}
+
+.hero-left { position:relative; }
+
+.hero-eyebrow {
+  font-size:.68rem;
+  letter-spacing:.38em;
+  text-transform:uppercase;
+  color:rgba(242,234,216,.42);
+  margin-bottom:.7rem;
+}
+
+.hero-flag-inline { display:flex; gap:5px; align-items:center; margin-bottom:1.1rem; }
+.hfi { border-radius:2px; height:30px; }
+.hfi-r { background:var(--red);   width:8px; }
+.hfi-g { background:var(--green); width:13px; }
+
+.hero-title {
+  font-family:'Bebas Neue', sans-serif;
+  font-size:90px;
+  line-height:.88;
+  color:var(--ivory);
+  letter-spacing:.03em;
+}
+.hero-title .acc { color:var(--gold); }
+
+.hero-subtitle {
+  margin-top:1.2rem;
+  font-size:.82rem;
+  font-weight:300;
+  line-height:1.75;
+  color:rgba(242,234,216,.58);
+  max-width:520px;
+}
+
+.hero-right { position:relative; display:flex; flex-direction:column; align-items:flex-end; gap:.7rem; }
+
+.year-block {
+  background:var(--gold);
+  color:var(--dark);
+  font-family:'Bebas Neue',sans-serif;
+  padding:10px 18px 8px;
+  text-align:right;
+}
+.year-block .yb-from {
+  font-size:11px;
+  letter-spacing:.22em;
+  font-family:'Montserrat',sans-serif;
+  font-weight:600;
+  opacity:.65;
+  margin-bottom:2px;
+  display:block;
+}
+.year-block .yb-num { font-size:52px; line-height:1; letter-spacing:.02em; }
+
+.inner { padding:0 56px; }
+
+.sec-label { font-size:.6rem; letter-spacing:.38em; text-transform:uppercase; color:var(--gold); margin-bottom:.5rem; }
+.sec-title { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700; color:var(--ink); line-height:1.15; margin-bottom:.7rem; }
+.sec-divider { width:48px; height:3px; background:linear-gradient(90deg,var(--gold),var(--green)); border-radius:2px; margin-bottom:1.6rem; }
+
+.intro-section {
+  background:#f7f2e6;
+  padding:46px 56px;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:3rem;
+  align-items:start;
+  border-bottom:1px solid rgba(10,14,10,.08);
+}
+
+.intro-body { font-size:.84rem; line-height:1.85; color:rgba(26,26,22,.75); font-weight:300; }
+.intro-body p+p { margin-top:.9rem; }
+
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+.stat-card { background:var(--dark); border:1px solid rgba(212,164,39,.18); border-radius:10px; padding:1.1rem 1rem; transition:border-color .25s,transform .25s; }
+.stat-card:hover { border-color:var(--gold); transform:translateY(-3px); }
+.stat-num { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:900; color:var(--gold); line-height:1; }
+.stat-desc { font-size:.68rem; color:rgba(242,234,216,.5); margin-top:.35rem; line-height:1.4; }
+.stat-card .s-link { display:inline-block; margin-top:.45rem; font-size:.6rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(212,164,39,.65); text-decoration:none; border-bottom:1px dashed rgba(212,164,39,.3); transition:color .2s; }
+.stat-card .s-link::after { content:' ↗'; }
+.stat-card .s-link:hover { color:var(--gold); }
+
+.timeline-section { background:var(--dark); padding:46px 56px; }
+.timeline-section .sec-label { color:var(--gold); }
+.timeline-section .sec-title { color:var(--ivory); }
+.timeline-section .sec-divider { background:linear-gradient(90deg,var(--gold),var(--green)); }
+
+.tl-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 3rem; }
+
+.tl-item { padding:1.1rem 0; border-bottom:1px solid rgba(255,255,255,.07); display:flex; gap:1rem; }
+
+.tl-dot-col { display:flex; flex-direction:column; align-items:center; padding-top:3px; flex-shrink:0; }
+.tl-dot { width:11px; height:11px; border-radius:50%; background:var(--gold); border:2px solid var(--dark); box-shadow:0 0 8px rgba(212,164,39,.55); flex-shrink:0; }
+.tl-dot-line { width:1px; flex:1; background:linear-gradient(to bottom,rgba(212,164,39,.3),transparent); margin-top:4px; min-height:20px; }
+
+.tl-year { font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:.3rem; }
+.tl-head { font-family:'Playfair Display',serif; font-size:.95rem; font-weight:700; color:var(--ivory); margin-bottom:.35rem; line-height:1.25; }
+.tl-body { font-size:.75rem; line-height:1.7; color:rgba(242,234,216,.55); font-weight:300; }
+.tl-link { display:inline-block; margin-top:.4rem; font-size:.58rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(212,164,39,.6); text-decoration:none; border-bottom:1px dashed rgba(212,164,39,.25); transition:color .2s; }
+.tl-link::after { content:' ↗'; }
+.tl-link:hover { color:var(--gold); }
+
+.domains-section { background:#0d1510; padding:46px 56px; }
+.domains-section .sec-label { color:var(--gold); }
+.domains-section .sec-title { color:var(--ivory); }
+
+.domains-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+
+.domain-card { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:1.2rem 1rem; position:relative; overflow:hidden; transition:border-color .25s,transform .25s; }
+.domain-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top left,rgba(212,164,39,.09),transparent 70%); opacity:0; transition:opacity .25s; }
+.domain-card:hover { border-color:rgba(212,164,39,.38); transform:translateY(-4px); }
+.domain-card:hover::before { opacity:1; }
+
+.d-icon { font-size:1.5rem; margin-bottom:.6rem; display:block; }
+.d-title { font-family:'Playfair Display',serif; font-size:.85rem; font-weight:700; color:var(--ivory); margin-bottom:.4rem; line-height:1.2; }
+.d-body { font-size:.7rem; line-height:1.65; color:rgba(242,234,216,.5); font-weight:300; }
+.d-tag { display:inline-block; margin-top:.6rem; padding:.18rem .55rem; border-radius:99px; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; border:1px solid rgba(212,164,39,.3); color:rgba(212,164,39,.75); }
+.d-link { display:block; margin-top:.45rem; font-size:.58rem; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:rgba(212,164,39,.55); text-decoration:none; border-bottom:1px dashed rgba(212,164,39,.2); width:fit-content; transition:color .2s; }
+.d-link::after { content:' ↗'; }
+.d-link:hover { color:var(--gold); }
+
+.quote-band { background:linear-gradient(135deg,#162211 0%,#0c0e0a 100%); padding:38px 56px; text-align:center; border-top:1px solid rgba(212,164,39,.1); border-bottom:1px solid rgba(212,164,39,.1); }
+.quote-text { font-family:'Playfair Display',serif; font-size:1.15rem; font-style:italic; font-weight:400; line-height:1.6; color:var(--ivory); max-width:700px; margin:0 auto .9rem; }
+.quote-text strong { font-style:normal; font-weight:700; color:var(--gold); }
+.quote-src { font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(242,234,216,.35); }
+.quote-src a { color:rgba(242,234,216,.35); text-decoration:underline; text-underline-offset:3px; }
+.quote-src a:hover { color:var(--gold); }
+
+.sources-bar { background:rgba(12,14,10,.96); padding:20px 56px; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+.sb-label { font-size:.58rem; letter-spacing:.28em; text-transform:uppercase; color:rgba(242,234,216,.3); flex-shrink:0; white-space:nowrap; }
+.sb-chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+.sb-chip { padding:.22rem .65rem; border-radius:99px; border:1px solid rgba(212,164,39,.18); font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(212,164,39,.5); text-decoration:none; transition:border-color .2s,color .2s; }
+.sb-chip:hover { border-color:var(--gold); color:var(--gold); }
+
+.footer-bar { background:var(--dark); padding:14px 56px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,.04); }
+.ft-text { font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(242,234,216,.25); }
+.ft-flag { display:flex; gap:3px; align-items:center; }
+.ft-stripe { height:18px; border-radius:2px; }
+.ft-stripe:nth-child(1){ background:var(--red);   width:4px; }
+.ft-stripe:nth-child(2){ background:var(--green); width:7px; }
+.ft-stripe:nth-child(3){ background:var(--red);   width:4px; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:none; }
+}
+.anim { opacity:0; animation:fadeUp .7s forwards; }
+.anim-1 { animation-delay:.15s; }
+.anim-2 { animation-delay:.3s;  }
+.anim-3 { animation-delay:.45s; }
+.anim-4 { animation-delay:.6s;  }
+
+@keyframes slideInLeft {
+  from { opacity:0; transform:translateX(-80px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity:0; transform:translateX(80px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+.slide-left  { opacity:0; }
+.slide-right { opacity:0; }
+.slide-left.visible  { animation: slideInLeft  .7s cubic-bezier(.22,.68,0,1.15) forwards; }
+.slide-right.visible { animation: slideInRight .7s cubic-bezier(.22,.68,0,1.15) forwards; }
+
+@media(max-width:940px){
+  body { padding:.5rem 0; }
+  .poster { width:100%; }
+  .hero-title { font-size:60px; }
+  .hero-band { grid-template-columns:1fr; }
+  .intro-section { grid-template-columns:1fr; gap:2rem; }
+  .tl-grid { grid-template-columns:1fr; }
+  .domains-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="flag-bar"><span></span><span></span><span></span></div>
+
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="hero-flag-inline">
+        <div class="hfi hfi-r"></div>
+        <div class="hfi hfi-g"></div>
+        <div class="hfi hfi-r"></div>
+      </div>
+      <p class="hero-eyebrow anim anim-1">Republic of Belarus · 2022 — 2025</p>
+      <div class="hero-title anim anim-2">INNO<span class="acc">VA</span>TIONS<br><span class="acc" style="font-size:.65em;letter-spacing:.06em;">OF THE FUTURE</span></div>
+      <p class="hero-subtitle anim anim-3">How Belarus is reimagining technology, science, and industry in a new reality — building a sovereign path of innovation.</p>
+    </div>
+    <div class="hero-right anim anim-4">
+      <div class="year-block">
+        <span class="yb-from">2022 —</span>
+        <span class="yb-num">2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro-section">
+    <div>
+      <p class="sec-label">Overview</p>
+      <h2 class="sec-title">A New Course Toward Technological Sovereignty</h2>
+      <div class="sec-divider"></div>
+      <div class="intro-body">
+        <p>Since 2022, Belarus has actively reoriented its innovation vector: cooperation with Russia and Asian countries has intensified, large-scale import substitution programmes have been launched, and the HTP (High Technologies Park) continues to hold a leading position in the region.</p>
+        <p>The focus is on developing domestic electronics, IT exports to new markets, nuclear energy, agro-industrial technologies, and the digital transformation of public administration.</p>
+        <p>The country is betting on deep science: universities and the National Academy of Sciences of Belarus receive funding for applied research in biotechnology, materials science, and quantum technologies.</p>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card slide-left">
+        <div class="stat-num">~$2,6B</div>
+        <div class="stat-desc">IT services export in 2023</div>
+        <a class="s-link" href="https://park.by" target="_blank">park.by</a>
+      </div>
+      <div class="stat-card slide-right">
+        <div class="stat-num">1 000+</div>
+        <div class="stat-desc">Residents of the High Technologies Park</div>
+        <a class="s-link" href="https://park.by" target="_blank">park.by</a>
+      </div>
+      <div class="stat-card slide-left">
+        <div class="stat-num">2,4 ГВт</div>
+        <div class="stat-desc">BelNPP capacity (2 power units)</div>
+        <a class="s-link" href="https://belaes.by/ru/" target="_blank">belaes.by</a>
+      </div>
+      <div class="stat-card slide-right">
+        <div class="stat-num">40+</div>
+        <div class="stat-desc">New export markets for Belarusian IT</div>
+        <a class="s-link" href="https://www.belta.by" target="_blank">belta.by</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-section">
+    <p class="sec-label">Chronicle</p>
+    <h2 class="sec-title">Key Events</h2>
+    <div class="sec-divider"></div>
+    <div class="tl-grid">
+      <div class="tl-item slide-left">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2022</p>
+          <h3 class="tl-head">BelNPP Reaches Full Capacity</h3>
+          <p class="tl-body">In November 2022, the second unit of the Belarusian Nuclear Power Plant in Ostrovets reached its design capacity of 1,200 MW. Belarus became the first post-Soviet country to commission a Generation III+ reactor. The plant covers around 30% of domestic electricity consumption.</p>
+          <a class="tl-link" href="https://belaes.by/ru/" target="_blank">belaes.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-right">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2022–2023</p>
+          <h3 class="tl-head">Import Substitution in Microelectronics</h3>
+          <p class="tl-body">Integral received investment to expand chip and power semiconductor production. Manufacturing of domestic controllers and modules for industrial automation — in high demand in Russia and the CIS — was launched.</p>
+          <a class="tl-link" href="https://integral.by" target="_blank">integral.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-left">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2023</p>
+          <h3 class="tl-head">IT Exports Pivot to Asia and Africa</h3>
+          <p class="tl-body">HTP residents expanded their presence in the UAE, India, China, South Africa, and Latin America. IT export volume exceeded $2.6 billion. The "Belarusian software — foreign jurisdiction" model continues to develop.</p>
+          <a class="tl-link" href="https://park.by" target="_blank">park.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-right">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2023</p>
+          <h3 class="tl-head">AI Research at the UIIP of NAS</h3>
+          <p class="tl-body">The United Institute of Informatics Problems of the NAS launched an upgraded computing cluster for machine learning. Priorities include neural network medical diagnostics, satellite image processing, and cybersecurity.</p>
+          <a class="tl-link" href="https://nasb.gov.by" target="_blank">nasb.gov.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-left">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2024</p>
+          <h3 class="tl-head">Belarusian Electric Buses and Green Transport</h3>
+          <p class="tl-body">MAZ and Belkommunmash expanded their electric transport ranges. Electric buses are exported to Moscow, St. Petersburg, and Kazan. A lithium-iron energy storage system is under development.</p>
+          <a class="tl-link" href="https://belkommunmash.by" target="_blank">belkommunmash.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-right">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-dot-line"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2024–2025</p>
+          <h3 class="tl-head">Digital State and ERIP 2.0</h3>
+          <p class="tl-body">A unified digital government services platform is being deployed: over 200 services online, a unified medical record, and telemedicine. Inter-agency integration covers all regions of the country.</p>
+          <a class="tl-link" href="https://www.mpt.gov.by/ru/gosudarstvennaya-programma-cifrovoe-razvitie-belarusi-na-2021-2025-gody-0" target="_blank">mpt.gov.by</a>
+        </div>
+      </div>
+      <div class="tl-item slide-left" style="grid-column:1/-1; border-bottom:none;">
+        <div class="tl-dot-col"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <p class="tl-year">2025</p>
+          <h3 class="tl-head">Agrobiotechnology and CRISPR Plant Genetics</h3>
+          <p class="tl-body">The Institute of Genetics and Cytology of the NAS completed the development of drought-resistant winter wheat and rapeseed varieties. CRISPR genome editing opens new prospects for the agro-industrial sector amid climate change.</p>
+          <a class="tl-link" href="https://nasb.gov.by" target="_blank">nasb.gov.by</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="domains-section">
+    <p class="sec-label">Fields</p>
+    <h2 class="sec-title">Where Innovation Is Born</h2>
+    <div class="sec-divider"></div>
+    <div class="domains-grid">
+      <div class="domain-card slide-left">
+        <span class="d-icon">⚛️</span>
+        <h3 class="d-title">Nuclear Energy</h3>
+        <p class="d-body">BelNPP is a centre of expertise; a small modular reactor (SMR) project with Rosatom is under consideration.</p>
+        <span class="d-tag">Energy</span>
+        <a class="d-link" href="https://belaes.by/ru/" target="_blank">belaes.by</a>
+      </div>
+      <div class="domain-card slide-right">
+        <span class="d-icon">💻</span>
+        <h3 class="d-title">IT & Software</h3>
+        <p class="d-body">HTP — 1,000+ companies. Custom development, cybersecurity, fintech, and SaaS for global markets.</p>
+        <span class="d-tag">Digital Economy</span>
+        <a class="d-link" href="https://park.by" target="_blank">park.by</a>
+      </div>
+      <div class="domain-card slide-left">
+        <span class="d-icon">🚌</span>
+        <h3 class="d-title">Electric Transport</h3>
+        <p class="d-body">MAZ, Belkommunmash, BELAZ — electric trucks, buses, and mining dump trucks. BELAZ-75801 is a record-breaking electric haul truck.</p>
+        <span class="d-tag">Engineering</span>
+        <a class="d-link" href="https://belaz.by" target="_blank">belaz.by</a>
+      </div>
+      <div class="domain-card slide-right">
+        <span class="d-icon">🧬</span>
+        <h3 class="d-title">Biotechnology</h3>
+        <p class="d-body">Genetic engineering, new biopharmaceuticals and diagnostic systems. Belmedpreparaty is expanding domestic medicine production.</p>
+        <span class="d-tag">Science & Health</span>
+        <a class="d-link" href="https://belmedpreparaty.com" target="_blank">belmedpreparaty.com</a>
+      </div>
+      <div class="domain-card slide-left">
+        <span class="d-icon">🛰️</span>
+        <h3 class="d-title">Space & Remote Sensing</h3>
+        <p class="d-body">Belarusian satellites and joint programmes with Russia. Satellite data is applied in agriculture and environmental monitoring.</p>
+        <span class="d-tag">Space Technologies</span>
+        <a class="d-link" href="https://gis.by" target="_blank">gis.by</a>
+      </div>
+      <div class="domain-card slide-right">
+        <span class="d-icon">🌾</span>
+        <h3 class="d-title">Agro-Industrial Tech</h3>
+        <p class="d-body">Precision agriculture, IoT field monitoring, agricultural drones, and new drought-resistant crop varieties.</p>
+        <span class="d-tag">Agriculture</span>
+        <a class="d-link" href="https://mshp.gov.by" target="_blank">mshp.gov.by</a>
+      </div>
+      <div class="domain-card slide-left">
+        <span class="d-icon">🔧</span>
+        <h3 class="d-title">Microelectronics</h3>
+        <p class="d-body">Integral — integrated circuits, power electronics, and specialised chips. New production lines for industrial import substitution.</p>
+        <span class="d-tag">Electronics</span>
+        <a class="d-link" href="https://integral.by" target="_blank">integral.by</a>
+      </div>
+      <div class="domain-card slide-right">
+        <span class="d-icon">🏥</span>
+        <h3 class="d-title">Digital Healthcare</h3>
+        <p class="d-body">Unified electronic health records, telemedicine, AI image diagnostics, and robotic surgery.</p>
+        <span class="d-tag">MedTech</span>
+        <a class="d-link" href="https://minzdrav.gov.by" target="_blank">minzdrav.gov.by</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-band">
+    <blockquote class="quote-text">
+      "Belarus sets the goal of becoming <strong>a laboratory nation</strong> — where science, industry, and the state work as one organism, creating <strong>the technologies of tomorrow</strong> today."
+    </blockquote>
+    <p class="quote-src">
+      State Programme for Innovative Development · 2021–2025 &nbsp;·&nbsp;
+      <a href="https://pravo.by/document/?guid=3871&p0=P32100348" target="_blank">pravo.by ↗</a>
+    </p>
+  </div>
+
+  <div class="sources-bar">
+    <span class="sb-label">Sources:</span>
+    <div class="sb-chips">
+      <a class="sb-chip" href="https://president.gov.by/ru/belarus/science/innovation" target="_blank">president.gov.by</a>
+      <a class="sb-chip" href="https://pravo.by/document/?guid=3871&p0=P32100348" target="_blank">SDID 2021–2025</a>
+      <a class="sb-chip" href="https://minprom.gov.by/innovacii/" target="_blank">minprom.gov.by</a>
+      <a class="sb-chip" href="https://park.by" target="_blank">HTP park.by</a>
+      <a class="sb-chip" href="https://nasb.gov.by" target="_blank">NAS Belarus</a>
+      <a class="sb-chip" href="https://belaes.by/ru/" target="_blank">BelNPP</a>
+      <a class="sb-chip" href="https://integral.by" target="_blank">Интеграл</a>
+      <a class="sb-chip" href="https://belaz.by" target="_blank">BELAZ</a>
+      <a class="sb-chip" href="https://www.belta.by" target="_blank">БЕЛТА</a>
+      <a class="sb-chip" href="https://www.mpt.gov.by" target="_blank">Ministry of Communications</a>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span class="ft-text">© 2025 · Innovations of the Republic of Belarus · Information Overview</span>
+    <div class="ft-flag">
+      <div class="ft-stripe"></div>
+      <div class="ft-stripe"></div>
+      <div class="ft-stripe"></div>
+    </div>
+    <span class="ft-text">State Programme for Innovative Development</span>
+  </div>
+
+</div>
+
+<script>
+  const slideEls = document.querySelectorAll('.slide-left, .slide-right');
+  const obs = new IntersectionObserver((entries) => {
+    const groups = {};
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const section = e.target.closest('.intro-section, .timeline-section, .domains-section') || document.body;
+      const key = section.className || 'root';
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(e.target);
+      obs.unobserve(e.target);
+    });
+    Object.values(groups).forEach(group => {
+      group.forEach((el, i) => {
+        el.style.animationDelay = (i * 0.1) + 's';
+        el.classList.add('visible');
+      });
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  slideEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

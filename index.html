@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovative Technologies of Belarus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+            color: #1e2b3c;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #b2222b, #1e3a6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 i {
+            background: none;
+            -webkit-text-fill-color: #b2222b;
+            font-size: 2.5rem;
+        }
+
+        .header .subhead {
+            font-size: 1.25rem;
+            color: #2c3e50;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .header .subhead i {
+            color: #b2222b;
+            margin: 0 5px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 20, 40, 0.25);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 35px 55px -15px rgba(140, 25, 35, 0.3);
+            border-color: #b2222b30;
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #b2222b;
+            background: rgba(178, 34, 43, 0.1);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+
+        .card:hover .card-icon {
+            background: #b2222b;
+            color: white;
+        }
+
+        .card h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #1e2b3c;
+        }
+
+        .card .company {
+            font-weight: 700;
+            color: #b2222b;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: #2c3e50;
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+            font-weight: 300;
+            font-size: 1rem;
+        }
+
+        .card .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #1e2b3c;
+            color: white;
+            text-decoration: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: 0.2s;
+            border: 1px solid transparent;
+            align-self: flex-start;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card .btn-link i {
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .card .btn-link:hover {
+            background: #b2222b;
+            gap: 1rem;
+        }
+
+        .card .btn-link:hover i {
+            transform: translateX(5px);
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem 0;
+            color: #3a4b5e;
+            border-top: 1px solid rgba(178, 34, 43, 0.15);
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .footer i {
+            color: #b2222b;
+            margin: 0 5px;
+        }
+
+        .footer a {
+            color: #1e2b3c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b2222b;
+        }
+
+        .footer a:hover {
+            color: #b2222b;
+        }
+
+        @media (max-width: 700px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .header .subhead {
+                font-size: 1rem;
+                padding: 0.8rem 1.2rem;
+            }
+            .card {
+                padding: 1.8rem 1.2rem;
+            }
+            .card h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            .cards-grid {
+                gap: 1.2rem;
+            }
+        }
+
+        .belarus-ornament {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 2rem 0 0.5rem;
+            opacity: 0.6;
+        }
+        .ornament-dot {
+            width: 12px;
+            height: 12px;
+            background: #b2222b;
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+        .ornament-dot:nth-child(even) {
+            background: #1e3a6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="belarus-ornament">
+                <span class="ornament-dot"></span>
+                <span class="ornament-dot"></span>
+                <span class="ornament-dot"></span>
+                <span class="ornament-dot"></span>
+                <span class="ornament-dot"></span>
+            </div>
+            <h1>
+                <i class="fas fa-robot"></i> 
+                Innovations of Belarus 
+                <i class="fas fa-microchip"></i>
+            </h1>
+            <div class="subhead">
+                <i class="fas fa-map-marker-alt"></i> 
+                advanced developments and technologies created in Belarus
+                <i class="fas fa-cogs"></i>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-truck"></i></div>
+                <h2>BelAZ</h2>
+                <div class="company">JSC "BelAZ"</div>
+                <p>The world's largest manufacturer of mining dump trucks and transport equipment for the mining industry. The load capacity of machines reaches 450 tons.</p>
+                <a href="https://belaz.by" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                <h2>Integral</h2>
+                <div class="company">JSC "Integral"</div>
+                <p>The largest manufacturer of microelectronics in Eastern Europe. Development and production of integrated circuits, semiconductor devices, power electronics.</p>
+                <a href="https://integral.by" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-signal"></i></div>
+                <h2>Planar</h2>
+                <div class="company">JSC "Planar"</div>
+                <p>World leader in the production of equipment for microelectronics, laser systems, vacuum installations and optical devices. Innovations in precision engineering.</p>
+                <a href="https://planar.by" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                <h2>NPO "Center"</h2>
+                <div class="company">NPO "Center"</div>
+                <p>Development and production of laser systems for medical and industrial applications. Unique laser technologies for ophthalmology, cosmetology, cutting and welding.</p>
+                <a href="https://laser.by" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-tv"></i></div>
+                <h2>Horizont</h2>
+                <div class="company">JSC "Horizont"</div>
+                <p>Leading manufacturer of consumer electronics. Modern televisions, smart home appliances, electronic components. Active development of innovative directions.</p>
+                <a href="http://horizont.com/" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-flask"></i></div>
+                <h2>Belmedpreparaty</h2>
+                <div class="company">RUE "Belmedpreparaty"</div>
+                <p>Full-cycle pharmaceutical enterprise. Development and production of innovative medicines, including biotechnological preparations.</p>
+                <a href="https://belmedpreparaty.com/" target="_blank" rel="noopener" class="btn-link">
+                    <span>Official website</span> <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.3); backdrop-filter: blur(5px); border-radius: 50px; padding: 1.2rem 2rem; text-align: center; margin: 2rem 0 0; border: 1px solid rgba(255,255,255,0.7);">
+            <p style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; align-items: center;">
+                <span><i class="fas fa-check-circle" style="color: #b2222b;"></i> <strong>Original manufacturers' websites</strong></span>
+                <span><a href="https://belaz.by" target="_blank" style="color:#1e2b3c;">belaz.by</a></span>
+                <span><a href="https://integral.by" target="_blank" style="color:#1e2b3c;">integral.by</a></span>
+                <span><a href="https://planar.by" target="_blank" style="color:#1e2b3c;">planar.by</a></span>
+                <span><a href="https://laser.by" target="_blank" style="color:#1e2b3c;">laser.by</a></span>
+                <span><a href="https://xn--80aagrhnp.xn--90ais/" target="_blank" style="color:#1e2b3c;">horizont.by</a></span>
+                <span><a href="https://belmedpreparaty.com/" target="_blank" style="color:#1e2b3c;">belmedpreparaty.com</a></span>
+            </p>
+        </div>
+
+        <div class="footer">
+            <p>
+                <i class="fas fa-heart"></i> Innovations that Belarus is proud of <i class="fas fa-heart"></i>
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+                The site is created for informational purposes. All trademarks belong to their owners.
+                <br> <i class="fas fa-external-link-alt"></i> 
+                <a href="#">top</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
